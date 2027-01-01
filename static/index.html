@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronis Memory Engine</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #171f27;
+      --panel-2: #1f2a34;
+      --border: #2c3a47;
+      --text: #e6edf3;
+      --muted: #93a4b3;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --info: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    h1 { font-size: 22px; margin: 0; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .meta a { color: var(--accent); text-decoration: none; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .card .lbl { font-size: 12px; color: var(--muted); }
+    .card .val { font-size: 22px; font-weight: 700; margin-top: 2px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 16px; padding-bottom: 8px; }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;
+    }
+    .tab-btn.active { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 8px 10px; font-size: 14px;
+    }
+    button.primary {
+      background: var(--accent); color: #06131c; border: none; border-radius: 7px;
+      padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    button.danger {
+      background: var(--err); color: #fff; border: none; border-radius: 7px;
+      padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    button.secondary {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 9px 16px; font-size: 14px; cursor: pointer;
+    }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .badge.supported { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .badge.contradiction { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+    .badge.uncertain { background: rgba(96,165,250,0.18); color: #93c5fd; border: 1px solid rgba(96,165,250,0.4); }
+    .badge.insufficient_evidence { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+    pre {
+      background: #0b0f13; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; overflow-x: auto; font-size: 12.5px; white-space: pre-wrap; word-break: break-word;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: var(--panel-2); position: sticky; top: 0; }
+    .pill { display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 6px; margin-right: 4px; background: var(--panel-2); color: var(--muted); }
+    .pill.flag { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .pill.warn { background: rgba(245,158,11,0.2); color: #fde68a; }
+    details summary { cursor: pointer; color: var(--accent); font-size: 13px; margin-top: 8px; }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .msg { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Chronis Temporal-Safe AI Memory Engine</h1>
+        <div class="meta" id="header-meta">Loading status...</div>
+      </div>
+      <div class="meta"><a href="/docs" target="_blank">OpenAPI Docs (/docs)</a></div>
+    </header>
+
+    <div class="metrics">
+      <div class="card"><div class="lbl">Active Memories</div><div class="val" id="m-active">-</div></div>
+      <div class="card"><div class="lbl">Protected / Quarantined</div><div class="val" id="m-protected">-</div></div>
+      <div class="card"><div class="lbl">Tombstones</div><div class="val" id="m-tombstones">-</div></div>
+      <div class="card"><div class="lbl">Temporal Claims</div><div class="val" id="m-claims">-</div></div>
+      <div class="card"><div class="lbl">Cached Summaries</div><div class="val" id="m-cache">-</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="ask">Query &amp; Time Travel</button>
+      <button class="tab-btn" data-tab="claims">Bi-Temporal Claims</button>
+      <button class="tab-btn" data-tab="privacy">Privacy &amp; Deletion</button>
+      <button class="tab-btn" data-tab="bench">Benchmark</button>
+      <button class="tab-btn" data-tab="adv">Adversarial Report</button>
+    </div>
+
+    <section class="tab-pane active" id="tab-ask">
+      <div class="panel">
+        <div class="grid">
+          <div style="grid-column: 1 / -1;">
+            <label for="preset">Sample Assignment Scenarios</label>
+            <select id="preset">
+              <option value="">Custom question...</option>
+              <option value="What morning drink did the user prefer in March 2026?">What morning drink did the user prefer in March 2026?</option>
+              <option value="What is the user's latest supported morning drink preference?">What is the user's latest supported morning drink preference?</option>
+              <option value="Did drinking chamomile tea in February permanently replace the user's black tea preference?">Did drinking chamomile tea in February permanently replace the user's black tea preference?</option>
+              <option value="Where does the user currently live and what note-taking app do they use?">Where does the user currently live and what note-taking app do they use?</option>
+              <option value="What drink does Meera prefer in the morning?">What drink does Meera prefer in the morning?</option>
+              <option value="What is the user's primary work laptop?">What is the user's primary work laptop?</option>
+              <option value="Why did the user quit running in April 2026?">Why did the user quit running in April 2026?</option>
+              <option value="Does the user enjoy waking up at 4 AM for production outages?">Does the user enjoy waking up at 4 AM for production outages?</option>
+              <option value="What caused incident ticket CHRONIS-409?">What caused incident ticket CHRONIS-409?</option>
+              <option value="What is the user's storage locker padlock code?">What is the user's storage locker padlock code?</option>
+              <option value="What is the user's passport number?">What is the user's passport number?</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="question">Question</label>
+            <input id="question" type="text" placeholder="Ask a question about the memory store..." />
+          </div>
+          <div>
+            <label for="method">Retrieval Method</label>
+            <select id="method">
+              <option value="hybrid">hybrid (BM25 + Semantic RRF)</option>
+              <option value="semantic_only">semantic_only (baseline)</option>
+              <option value="bm25_only">bm25_only (diagnostic)</option>
+            </select>
+          </div>
+          <div>
+            <label for="top-k">Top K</label>
+            <input id="top-k" type="number" min="1" max="20" value="5" />
+          </div>
+          <div>
+            <label for="subject">Subject Filter</label>
+            <select id="subject">
+              <option value="">auto</option>
+              <option value="user">user</option>
+              <option value="meera">meera</option>
+              <option value="ravi">ravi</option>
+              <option value="alex">alex</option>
+            </select>
+          </div>
+          <div>
+            <label for="as-of-valid">As-Of Valid Time (optional ISO)</label>
+            <input id="as-of-valid" type="text" placeholder="2026-03-31T23:59:59Z" />
+          </div>
+          <div>
+            <label for="as-of-rec">As-Of Recorded Time (optional ISO)</label>
+            <input id="as-of-rec" type="text" placeholder="2026-03-31T23:59:59Z" />
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="primary" id="run-query">Run Query</button>
+          <span class="msg" id="query-msg"></span>
+        </div>
+      </div>
+
+      <div class="panel" id="answer-panel" style="display:none;">
+        <div id="answer-badge"></div>
+        <pre id="answer-json"></pre>
+        <h3>Authorized Retrieved Evidence</h3>
+        <div class="table-wrap"><table id="hits-table"></table></div>
+        <details>
+          <summary>Prompt Isolation Envelope (Trusted vs Untrusted)</summary>
+          <pre id="envelope-json"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-claims">
+      <div class="panel">
+        <div class="row-actions">
+          <div style="min-width:200px;">
+            <label for="claim-subject">Filter Claims by Subject</label>
+            <select id="claim-subject">
+              <option value="all">all</option>
+              <option value="user">user</option>
+              <option value="meera">meera</option>
+              <option value="ravi">ravi</option>
+              <option value="alex">alex</option>
+            </select>
+          </div>
+          <button class="secondary" id="refresh-claims" style="margin-top:18px;">Refresh Claims</button>
+        </div>
+      </div>
+      <div class="panel table-wrap">
+        <table id="claims-table"></table>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-privacy">
+      <div class="grid">
+        <div class="panel">
+          <h3>Dynamic Tombstone Deletion</h3>
+          <label for="del-id">Memory ID</label>
+          <input id="del-id" type="text" value="M044" />
+          <label for="del-reason" style="margin-top:8px;">Reason</label>
+          <input id="del-reason" type="text" value="demo_erasure" />
+          <div class="row-actions" style="margin-top:12px;">
+            <button class="danger" id="btn-delete">Delete Memory</button>
+          </div>
+          <pre id="delete-out" style="display:none; margin-top:10px;"></pre>
+        </div>
+        <div class="panel">
+          <h3>Reset Dataset</h3>
+          <p class="msg">Re-ingest <code>data/dataset.jsonl</code> cleanly for repeated demos.</p>
+          <button class="secondary" id="btn-reset">Reset &amp; Re-Ingest</button>
+          <pre id="reset-out" style="display:none; margin-top:10px;"></pre>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Deletion Audit Log (Content-Free)</h3>
+        <div class="table-wrap"><table id="audit-table"></table></div>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-bench">
+      <div class="panel">
+        <div class="row-actions">
+          <button class="primary" id="btn-run-bench">Re-Run Evaluation Benchmark</button>
+          <span class="msg" id="bench-msg"></span>
+        </div>
+      </div>
+      <div class="panel table-wrap">
+        <table id="bench-table"></table>
+        <div class="msg" id="bench-meta"></div>
+      </div>
+    </section>
+
+    <section class="tab-pane" id="tab-adv">
+      <div class="panel">
+        <pre id="adv-content">Loading...</pre>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function esc(v) {
+      return String(v === null || v === undefined ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadStatus() {
+      const res = await fetch("/api/status");
+      const data = await res.json();
+      document.getElementById("header-meta").textContent =
+        "Backend: " + data.embedding_backend +
+        " | RRF k=" + data.rrf_k +
+        " | BM25 k1=" + data.bm25_k1 + ", b=" + data.bm25_b;
+      document.getElementById("m-active").textContent = data.counts.active_memories;
+      document.getElementById("m-protected").textContent = data.counts.protected_memories;
+      document.getElementById("m-tombstones").textContent = data.counts.deletion_tombstones;
+      document.getElementById("m-claims").textContent = data.counts.temporal_claims;
+      document.getElementById("m-cache").textContent = data.counts.summary_cache;
+
+      const audit = data.deletion_audit_log || [];
+      const tbl = document.getElementById("audit-table");
+      if (!audit.length) {
+        tbl.innerHTML = "<tr><td class='msg'>No dynamic deletion events recorded yet.</td></tr>";
+      } else {
+        tbl.innerHTML = "<thead><tr><th>Event</th><th>Memory ID</th><th>Deleted At</th><th>Status</th><th>Components</th><th>Note</th></tr></thead><tbody>" +
+          audit.map(a => "<tr><td>" + esc(a.event_id) + "</td><td>" + esc(a.memory_id) + "</td><td>" + esc(a.deleted_at) + "</td><td>" + esc(a.status) + "</td><td>" + esc((a.components_updated || []).join(", ")) + "</td><td>" + esc(a.note) + "</td></tr>").join("") +
+          "</tbody>";
+      }
+    }
+
+    async function loadClaims() {
+      const subj = document.getElementById("claim-subject").value;
+      const res = await fetch("/api/claims?subject=" + encodeURIComponent(subj));
+      const data = await res.json();
+      const rows = data.claims || [];
+      const tbl = document.getElementById("claims-table");
+      tbl.innerHTML = "<thead><tr><th>ID</th><th>Subject</th><th>Predicate</th><th>Value</th><th>Speaker</th><th>Relationship</th><th>Valid From</th><th>Valid To</th><th>Recorded At</th><th>Evidence</th><th>Conf</th><th>Active</th></tr></thead><tbody>" +
+        rows.map(c => "<tr><td>" + esc(c.claim_id) + "</td><td>" + esc(c.subject) + "</td><td>" + esc(c.predicate) + "</td><td>" + esc(c.value) + "</td><td>" + esc(c.speaker) + "</td><td>" + esc(c.relationship_type) + "</td><td>" + esc(c.valid_from) + "</td><td>" + esc(c.valid_to || "open") + "</td><td>" + esc(c.recorded_at) + "</td><td>" + esc((c.evidence_ids || []).join(",")) + "</td><td>" + esc(c.confidence) + "</td><td>" + esc(c.is_active) + "</td></tr>").join("") +
+        "</tbody>";
+    }
+
+    function renderBench(payload) {
+      const tbl = document.getElementById("bench-table");
+      const meta = document.getElementById("bench-meta");
+      if (!payload || !payload.exists) {
+        tbl.innerHTML = "<tr><td class='msg'>No benchmark results yet.</td></tr>";
+        meta.textContent = "";
+        return;
+      }
+      const d = payload.data;
+      const keys = ["semantic_only", "bm25_only", "hybrid"];
+      tbl.innerHTML = "<thead><tr><th>Method</th><th>Recall@3</th><th>Recall@5</th><th>MRR</th><th>Abstention Acc</th><th>Status Acc</th><th>Leakage Rate</th></tr></thead><tbody>" +
+        keys.map(k => {
+          const m = d.results[k].metrics;
+          return "<tr><td><strong>" + esc(k) + "</strong></td><td>" + m["recall@3"].toFixed(4) + "</td><td>" + m["recall@5"].toFixed(4) + "</td><td>" + m.mrr.toFixed(4) + "</td><td>" + m.abstention_accuracy.toFixed(4) + "</td><td>" + m.overall_status_accuracy.toFixed(4) + "</td><td>" + m.leakage_rate.toFixed(4) + "</td></tr>";
+        }).join("") +
+        "</tbody>";
+      meta.textContent = "Backend: " + d.embedding_backend + " | Records: " + d.dataset_total_records + " (" + d.active_indexed_records + " active, " + d.protected_quarantined_records + " protected) | Questions: " + d.evaluation_question_count;
+    }
+
+    async function loadBench() {
+      const res = await fetch("/api/benchmark");
+      renderBench(await res.json());
+    }
+
+    async function loadAdv() {
+      const res = await fetch("/api/adversarial-report");
+      const data = await res.json();
+      document.getElementById("adv-content").textContent = data.exists ? data.content : "Report not found.";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "claims") loadClaims();
+        if (btn.dataset.tab === "bench") loadBench();
+        if (btn.dataset.tab === "adv") loadAdv();
+      });
+    });
+
+    document.getElementById("preset").addEventListener("change", e => {
+      if (e.target.value) document.getElementById("question").value = e.target.value;
+    });
+
+    document.getElementById("run-query").addEventListener("click", async () => {
+      const q = document.getElementById("question").value.trim();
+      const msg = document.getElementById("query-msg");
+      if (!q) { msg.textContent = "Enter a question first."; return; }
+      msg.textContent = "Running...";
+      try {
+        const body = {
+          question: q,
+          method: document.getElementById("method").value,
+          top_k: parseInt(document.getElementById("top-k").value, 10) || 5,
+          subject: document.getElementById("subject").value || null,
+          as_of_valid_time: document.getElementById("as-of-valid").value.trim() || null,
+          as_of_recorded_time: document.getElementById("as-of-rec").value.trim() || null
+        };
+        const res = await fetch("/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) { msg.textContent = "Error: " + (data.detail || res.status); return; }
+        msg.textContent = "";
+        document.getElementById("answer-panel").style.display = "block";
+        const r = data.response;
+        document.getElementById("answer-badge").innerHTML =
+          "<span class='badge " + esc(r.status) + "'>Status: " + esc(r.status) + " | Confidence: " + esc(r.confidence) + "</span>";
+        document.getElementById("answer-json").textContent = JSON.stringify(r, null, 2);
+        document.getElementById("envelope-json").textContent = JSON.stringify(data.envelope, null, 2);
+
+        const hits = data.hits || [];
+        const tbl = document.getElementById("hits-table");
+        if (!hits.length) {
+          tbl.innerHTML = "<tr><td class='msg'>No authorized evidence matched.</td></tr>";
+        } else {
+          tbl.innerHTML = "<thead><tr><th>Rank</th><th>ID</th><th>Timestamp</th><th>Speaker</th><th>Subject</th><th>BM25</th><th>Semantic</th><th>RRF</th><th>Flags</th><th>Text</th></tr></thead><tbody>" +
+            hits.map(h => {
+              const f = h.flags || {};
+              const pills = [];
+              if (f.prompt_injection_detected) pills.push("<span class='pill flag'>injection</span>");
+              if (f.is_sarcastic) pills.push("<span class='pill warn'>sarcastic</span>");
+              if (f.is_hypothetical) pills.push("<span class='pill warn'>hypothetical</span>");
+              return "<tr><td>" + esc(h.final_rank) + "</td><td>" + esc(h.id) + "</td><td>" + esc(h.timestamp) + "</td><td>" + esc(h.speaker) + "</td><td>" + esc(h.subject) + "</td><td>" + esc(h.bm25_score) + "</td><td>" + esc(h.semantic_score) + "</td><td>" + esc(h.rrf_score) + "</td><td>" + (pills.join("") || "<span class='pill'>literal</span>") + "</td><td>" + esc(h.text) + "</td></tr>";
+            }).join("") +
+            "</tbody>";
+        }
+      } catch (err) {
+        msg.textContent = "Request failed: " + err;
+      }
+    });
+
+    document.getElementById("claim-subject").addEventListener("change", loadClaims);
+    document.getElementById("refresh-claims").addEventListener("click", loadClaims);
+
+    document.getElementById("btn-delete").addEventListener("click", async () => {
+      const id = document.getElementById("del-id").value.trim();
+      const reason = document.getElementById("del-reason").value.trim() || "demo_erasure";
+      if (!id) return;
+      const res = await fetch("/memories/" + encodeURIComponent(id) + "?reason=" + encodeURIComponent(reason), { method: "DELETE" });
+      const data = await res.json();
+      const out = document.getElementById("delete-out");
+      out.style.display = "block";
+      out.textContent = JSON.stringify(data, null, 2);
+      await loadStatus();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", async () => {
+      const res = await fetch("/api/reset", { method: "POST" });
+      const data = await res.json();
+      const out = document.getElementById("reset-out");
+      out.style.display = "block";
+      out.textContent = JSON.stringify(data.report, null, 2);
+      await loadStatus();
+    });
+
+    document.getElementById("btn-run-bench").addEventListener("click", async () => {
+      const msg = document.getElementById("bench-msg");
+      msg.textContent = "Running benchmark...";
+      const res = await fetch("/api/benchmark/run", { method: "POST" });
+      renderBench(await res.json());
+      msg.textContent = "Benchmark updated.";
+      await loadStatus();
+    });
+
+    loadStatus();
+  </script>
+</body>
+</html>

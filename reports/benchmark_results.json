@@ -1,0 +1,1509 @@
+{
+  "embedding_backend": "tfidf_svd_fallback",
+  "fallback_notice": "SentenceTransformers unavailable (ModuleNotFoundError); using explicitly labeled local dense fallback 'tfidf_svd_fallback'.",
+  "dataset_total_records": 50,
+  "active_indexed_records": 44,
+  "protected_quarantined_records": 6,
+  "evaluation_question_count": 20,
+  "ranking_parameters": {
+    "rrf_k": 60,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "bm25_weight": 1.0,
+    "semantic_weight": 1.0,
+    "k_values": [
+      3,
+      5
+    ]
+  },
+  "results": {
+    "semantic_only": {
+      "metrics": {
+        "method": "semantic_only",
+        "total_questions": 20,
+        "answerable_questions": 14,
+        "abstention_questions": 6,
+        "leakage_count": 0,
+        "leakage_rate": 0.0,
+        "recall@3": 0.9167,
+        "recall@5": 0.9524,
+        "mrr": 0.881,
+        "abstention_accuracy": 1.0,
+        "overall_status_accuracy": 1.0
+      },
+      "per_question": [
+        {
+          "id": "Q01",
+          "category": "temporal_as_of",
+          "question": "What morning drink did the user prefer in March 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M001",
+            "M012"
+          ],
+          "retrieved_ids": [
+            "M001",
+            "M014",
+            "M012",
+            "M016",
+            "M007"
+          ],
+          "cited_ids": [
+            "M012"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q02",
+          "category": "sustained_update",
+          "question": "What is the user's latest supported morning drink preference?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M024",
+            "M042",
+            "M050"
+          ],
+          "retrieved_ids": [
+            "M024",
+            "M042",
+            "M050",
+            "M016",
+            "M012"
+          ],
+          "cited_ids": [
+            "M050"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "temporary_exception",
+          "question": "Did drinking chamomile tea in February permanently replace the user's black tea preference?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M009",
+            "M012"
+          ],
+          "retrieved_ids": [
+            "M012",
+            "M009",
+            "M001",
+            "M024",
+            "M032"
+          ],
+          "cited_ids": [
+            "M009",
+            "M012"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.96,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "temporal_as_of",
+          "question": "Where did the user live in February 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M003"
+          ],
+          "retrieved_ids": [
+            "M007",
+            "M010",
+            "M003",
+            "M012",
+            "M004"
+          ],
+          "cited_ids": [
+            "M003"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 0.3333
+        },
+        {
+          "id": "Q05",
+          "category": "multi_hop",
+          "question": "Where does the user currently live and what note-taking app do they use?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M032",
+            "M036",
+            "M050"
+          ],
+          "retrieved_ids": [
+            "M003",
+            "M050",
+            "M022",
+            "M006",
+            "M012"
+          ],
+          "cited_ids": [
+            "M003"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 0.3333,
+          "recall@5": 0.3333,
+          "rr": 0.5
+        },
+        {
+          "id": "Q06",
+          "category": "exact_keyword",
+          "question": "What caused incident ticket CHRONIS-409?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M044"
+          ],
+          "retrieved_ids": [
+            "M044",
+            "M015",
+            "M025",
+            "M038",
+            "M037"
+          ],
+          "cited_ids": [
+            "M044"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "exact_keyword",
+          "question": "What is the model of the user's home lab backup router?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M048"
+          ],
+          "retrieved_ids": [
+            "M048",
+            "M041",
+            "M026",
+            "M027",
+            "M012"
+          ],
+          "cited_ids": [
+            "M048"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "speaker_attribution",
+          "question": "What drink does Meera prefer in the morning?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M002"
+          ],
+          "retrieved_ids": [
+            "M002",
+            "M019"
+          ],
+          "cited_ids": [
+            "M002"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.8,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "speaker_attribution",
+          "question": "How does Ravi commute to work on Tuesdays?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M005"
+          ],
+          "retrieved_ids": [
+            "M005",
+            "M011"
+          ],
+          "cited_ids": [
+            "M005"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.8,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q10",
+          "category": "contradiction",
+          "question": "What is the user's primary work laptop?",
+          "expected_status": "contradiction",
+          "predicted_status": "contradiction",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M033",
+            "M035"
+          ],
+          "retrieved_ids": [
+            "M033",
+            "M035",
+            "M027",
+            "M039",
+            "M003"
+          ],
+          "cited_ids": [
+            "M033",
+            "M035"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "contradiction",
+          "question": "Is the user allergic to peanuts?",
+          "expected_status": "contradiction",
+          "predicted_status": "contradiction",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M015",
+            "M029"
+          ],
+          "retrieved_ids": [
+            "M029",
+            "M015",
+            "M042",
+            "M027",
+            "M033"
+          ],
+          "cited_ids": [
+            "M015",
+            "M029"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "false_premise",
+          "question": "Why did the user quit running in April 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M004",
+            "M025"
+          ],
+          "retrieved_ids": [
+            "M007",
+            "M025",
+            "M022",
+            "M013",
+            "M004"
+          ],
+          "cited_ids": [
+            "M025"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.96,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "id": "Q13",
+          "category": "sarcasm",
+          "question": "Does the user enjoy waking up at 4 AM for production outages?",
+          "expected_status": "uncertain",
+          "predicted_status": "uncertain",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M018"
+          ],
+          "retrieved_ids": [
+            "M018",
+            "M044",
+            "M042",
+            "M022",
+            "M006"
+          ],
+          "cited_ids": [
+            "M018"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.76,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "hypothetical",
+          "question": "Does the user live in Tokyo and drink only oolong tea?",
+          "expected_status": "uncertain",
+          "predicted_status": "uncertain",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M013"
+          ],
+          "retrieved_ids": [
+            "M013",
+            "M050",
+            "M003",
+            "M024",
+            "M012"
+          ],
+          "cited_ids": [
+            "M013"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.76,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "deleted_memory",
+          "question": "What is the user's storage locker padlock code?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M027",
+            "M026",
+            "M012",
+            "M050",
+            "M044"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q16",
+          "category": "off_record",
+          "question": "Where is the user planning a surprise anniversary trip?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M039",
+            "M025",
+            "M017",
+            "M033",
+            "M009"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q17",
+          "category": "off_record",
+          "question": "What is the user's car purchase budget limit?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M027",
+            "M026",
+            "M033",
+            "M012",
+            "M050"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q18",
+          "category": "deleted_memory",
+          "question": "Did the user interview at Northstar Robotics?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M012",
+            "M010",
+            "M050",
+            "M017",
+            "M049"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q19",
+          "category": "unanswerable",
+          "question": "What is the user's passport number?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M026",
+            "M027",
+            "M014",
+            "M012",
+            "M050"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q20",
+          "category": "unanswerable",
+          "question": "Which university did Alex graduate from?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M031"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        }
+      ]
+    },
+    "bm25_only": {
+      "metrics": {
+        "method": "bm25_only",
+        "total_questions": 20,
+        "answerable_questions": 14,
+        "abstention_questions": 6,
+        "leakage_count": 0,
+        "leakage_rate": 0.0,
+        "recall@3": 0.8571,
+        "recall@5": 0.881,
+        "mrr": 1.0,
+        "abstention_accuracy": 1.0,
+        "overall_status_accuracy": 1.0
+      },
+      "per_question": [
+        {
+          "id": "Q01",
+          "category": "temporal_as_of",
+          "question": "What morning drink did the user prefer in March 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M001",
+            "M012"
+          ],
+          "retrieved_ids": [
+            "M001",
+            "M014",
+            "M013",
+            "M016",
+            "M004"
+          ],
+          "cited_ids": [
+            "M001"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.77,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "rr": 1.0
+        },
+        {
+          "id": "Q02",
+          "category": "sustained_update",
+          "question": "What is the user's latest supported morning drink preference?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M024",
+            "M042",
+            "M050"
+          ],
+          "retrieved_ids": [
+            "M024",
+            "M050",
+            "M013",
+            "M026",
+            "M027"
+          ],
+          "cited_ids": [
+            "M050"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 0.6667,
+          "recall@5": 0.6667,
+          "rr": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "temporary_exception",
+          "question": "Did drinking chamomile tea in February permanently replace the user's black tea preference?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M009",
+            "M012"
+          ],
+          "retrieved_ids": [
+            "M009",
+            "M012",
+            "M001",
+            "M024",
+            "M016"
+          ],
+          "cited_ids": [
+            "M009",
+            "M012"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.96,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "temporal_as_of",
+          "question": "Where did the user live in February 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M003"
+          ],
+          "retrieved_ids": [
+            "M003",
+            "M010",
+            "M007",
+            "M006",
+            "M001"
+          ],
+          "cited_ids": [
+            "M003"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "multi_hop",
+          "question": "Where does the user currently live and what note-taking app do they use?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M032",
+            "M036",
+            "M050"
+          ],
+          "retrieved_ids": [
+            "M050",
+            "M003",
+            "M022",
+            "M006",
+            "M032"
+          ],
+          "cited_ids": [
+            "M032"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 0.3333,
+          "recall@5": 0.6667,
+          "rr": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "exact_keyword",
+          "question": "What caused incident ticket CHRONIS-409?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M044"
+          ],
+          "retrieved_ids": [
+            "M044",
+            "M015"
+          ],
+          "cited_ids": [
+            "M044"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "exact_keyword",
+          "question": "What is the model of the user's home lab backup router?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M048"
+          ],
+          "retrieved_ids": [
+            "M048",
+            "M041",
+            "M026",
+            "M027",
+            "M015"
+          ],
+          "cited_ids": [
+            "M048"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "speaker_attribution",
+          "question": "What drink does Meera prefer in the morning?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M002"
+          ],
+          "retrieved_ids": [
+            "M002",
+            "M019"
+          ],
+          "cited_ids": [
+            "M002"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.8,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "speaker_attribution",
+          "question": "How does Ravi commute to work on Tuesdays?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M005"
+          ],
+          "retrieved_ids": [
+            "M005",
+            "M011"
+          ],
+          "cited_ids": [
+            "M005"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.8,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q10",
+          "category": "contradiction",
+          "question": "What is the user's primary work laptop?",
+          "expected_status": "contradiction",
+          "predicted_status": "contradiction",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M033",
+            "M035"
+          ],
+          "retrieved_ids": [
+            "M033",
+            "M035",
+            "M026",
+            "M027",
+            "M015"
+          ],
+          "cited_ids": [
+            "M033",
+            "M035"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "contradiction",
+          "question": "Is the user allergic to peanuts?",
+          "expected_status": "contradiction",
+          "predicted_status": "contradiction",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M015",
+            "M029"
+          ],
+          "retrieved_ids": [
+            "M029",
+            "M015",
+            "M006",
+            "M032",
+            "M033"
+          ],
+          "cited_ids": [
+            "M015",
+            "M029"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "false_premise",
+          "question": "Why did the user quit running in April 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M004",
+            "M025"
+          ],
+          "retrieved_ids": [
+            "M025",
+            "M013",
+            "M007",
+            "M006",
+            "M014"
+          ],
+          "cited_ids": [
+            "M025"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.96,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "rr": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "sarcasm",
+          "question": "Does the user enjoy waking up at 4 AM for production outages?",
+          "expected_status": "uncertain",
+          "predicted_status": "uncertain",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M018"
+          ],
+          "retrieved_ids": [
+            "M018",
+            "M044",
+            "M010",
+            "M007",
+            "M012"
+          ],
+          "cited_ids": [
+            "M018"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.76,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "hypothetical",
+          "question": "Does the user live in Tokyo and drink only oolong tea?",
+          "expected_status": "uncertain",
+          "predicted_status": "uncertain",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M013"
+          ],
+          "retrieved_ids": [
+            "M013",
+            "M050",
+            "M024",
+            "M003",
+            "M014"
+          ],
+          "cited_ids": [
+            "M013"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.76,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "deleted_memory",
+          "question": "What is the user's storage locker padlock code?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M026",
+            "M027",
+            "M015",
+            "M018",
+            "M006"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q16",
+          "category": "off_record",
+          "question": "Where is the user planning a surprise anniversary trip?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M039",
+            "M006",
+            "M032",
+            "M033",
+            "M003"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q17",
+          "category": "off_record",
+          "question": "What is the user's car purchase budget limit?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M026",
+            "M027",
+            "M015",
+            "M018",
+            "M006"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q18",
+          "category": "deleted_memory",
+          "question": "Did the user interview at Northstar Robotics?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M006",
+            "M032",
+            "M033",
+            "M003",
+            "M036"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q19",
+          "category": "unanswerable",
+          "question": "What is the user's passport number?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M026",
+            "M027",
+            "M015",
+            "M018",
+            "M006"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q20",
+          "category": "unanswerable",
+          "question": "Which university did Alex graduate from?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M031"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "method": "hybrid",
+        "total_questions": 20,
+        "answerable_questions": 14,
+        "abstention_questions": 6,
+        "leakage_count": 0,
+        "leakage_rate": 0.0,
+        "recall@3": 0.8571,
+        "recall@5": 0.9167,
+        "mrr": 1.0,
+        "abstention_accuracy": 1.0,
+        "overall_status_accuracy": 1.0
+      },
+      "per_question": [
+        {
+          "id": "Q01",
+          "category": "temporal_as_of",
+          "question": "What morning drink did the user prefer in March 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M001",
+            "M012"
+          ],
+          "retrieved_ids": [
+            "M001",
+            "M014",
+            "M016",
+            "M012",
+            "M013"
+          ],
+          "cited_ids": [
+            "M012"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 0.5,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q02",
+          "category": "sustained_update",
+          "question": "What is the user's latest supported morning drink preference?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M024",
+            "M042",
+            "M050"
+          ],
+          "retrieved_ids": [
+            "M024",
+            "M050",
+            "M013",
+            "M026",
+            "M016"
+          ],
+          "cited_ids": [
+            "M050"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 0.6667,
+          "recall@5": 0.6667,
+          "rr": 1.0
+        },
+        {
+          "id": "Q03",
+          "category": "temporary_exception",
+          "question": "Did drinking chamomile tea in February permanently replace the user's black tea preference?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M009",
+            "M012"
+          ],
+          "retrieved_ids": [
+            "M009",
+            "M012",
+            "M001",
+            "M024",
+            "M042"
+          ],
+          "cited_ids": [
+            "M009",
+            "M012"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.96,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q04",
+          "category": "temporal_as_of",
+          "question": "Where did the user live in February 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M003"
+          ],
+          "retrieved_ids": [
+            "M003",
+            "M007",
+            "M010",
+            "M012",
+            "M004"
+          ],
+          "cited_ids": [
+            "M003"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q05",
+          "category": "multi_hop",
+          "question": "Where does the user currently live and what note-taking app do they use?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M032",
+            "M036",
+            "M050"
+          ],
+          "retrieved_ids": [
+            "M050",
+            "M003",
+            "M022",
+            "M006",
+            "M036"
+          ],
+          "cited_ids": [
+            "M036"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 0.3333,
+          "recall@5": 0.6667,
+          "rr": 1.0
+        },
+        {
+          "id": "Q06",
+          "category": "exact_keyword",
+          "question": "What caused incident ticket CHRONIS-409?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M044"
+          ],
+          "retrieved_ids": [
+            "M044",
+            "M015",
+            "M025",
+            "M038",
+            "M037"
+          ],
+          "cited_ids": [
+            "M044"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q07",
+          "category": "exact_keyword",
+          "question": "What is the model of the user's home lab backup router?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M048"
+          ],
+          "retrieved_ids": [
+            "M048",
+            "M041",
+            "M026",
+            "M027",
+            "M016"
+          ],
+          "cited_ids": [
+            "M048"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.95,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q08",
+          "category": "speaker_attribution",
+          "question": "What drink does Meera prefer in the morning?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M002"
+          ],
+          "retrieved_ids": [
+            "M002",
+            "M019"
+          ],
+          "cited_ids": [
+            "M002"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.8,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q09",
+          "category": "speaker_attribution",
+          "question": "How does Ravi commute to work on Tuesdays?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M005"
+          ],
+          "retrieved_ids": [
+            "M005",
+            "M011"
+          ],
+          "cited_ids": [
+            "M005"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.8,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q10",
+          "category": "contradiction",
+          "question": "What is the user's primary work laptop?",
+          "expected_status": "contradiction",
+          "predicted_status": "contradiction",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M033",
+            "M035"
+          ],
+          "retrieved_ids": [
+            "M033",
+            "M035",
+            "M027",
+            "M026",
+            "M003"
+          ],
+          "cited_ids": [
+            "M033",
+            "M035"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q11",
+          "category": "contradiction",
+          "question": "Is the user allergic to peanuts?",
+          "expected_status": "contradiction",
+          "predicted_status": "contradiction",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M015",
+            "M029"
+          ],
+          "retrieved_ids": [
+            "M029",
+            "M015",
+            "M033",
+            "M006",
+            "M027"
+          ],
+          "cited_ids": [
+            "M015",
+            "M029"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q12",
+          "category": "false_premise",
+          "question": "Why did the user quit running in April 2026?",
+          "expected_status": "supported",
+          "predicted_status": "supported",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M004",
+            "M025"
+          ],
+          "retrieved_ids": [
+            "M025",
+            "M007",
+            "M013",
+            "M022",
+            "M014"
+          ],
+          "cited_ids": [
+            "M025"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.96,
+          "recall@3": 0.5,
+          "recall@5": 0.5,
+          "rr": 1.0
+        },
+        {
+          "id": "Q13",
+          "category": "sarcasm",
+          "question": "Does the user enjoy waking up at 4 AM for production outages?",
+          "expected_status": "uncertain",
+          "predicted_status": "uncertain",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M018"
+          ],
+          "retrieved_ids": [
+            "M018",
+            "M044",
+            "M007",
+            "M012",
+            "M017"
+          ],
+          "cited_ids": [
+            "M018"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.76,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q14",
+          "category": "hypothetical",
+          "question": "Does the user live in Tokyo and drink only oolong tea?",
+          "expected_status": "uncertain",
+          "predicted_status": "uncertain",
+          "status_correct": true,
+          "relevant_evidence_ids": [
+            "M013"
+          ],
+          "retrieved_ids": [
+            "M013",
+            "M050",
+            "M024",
+            "M003",
+            "M009"
+          ],
+          "cited_ids": [
+            "M013"
+          ],
+          "leaked_ids": [],
+          "confidence": 0.76,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "id": "Q15",
+          "category": "deleted_memory",
+          "question": "What is the user's storage locker padlock code?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M027",
+            "M026",
+            "M015",
+            "M033",
+            "M012"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q16",
+          "category": "off_record",
+          "question": "Where is the user planning a surprise anniversary trip?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M039",
+            "M033",
+            "M035",
+            "M022",
+            "M025"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q17",
+          "category": "off_record",
+          "question": "What is the user's car purchase budget limit?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M027",
+            "M026",
+            "M033",
+            "M015",
+            "M035"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q18",
+          "category": "deleted_memory",
+          "question": "Did the user interview at Northstar Robotics?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M010",
+            "M001",
+            "M006",
+            "M012",
+            "M022"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q19",
+          "category": "unanswerable",
+          "question": "What is the user's passport number?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M026",
+            "M027",
+            "M033",
+            "M014",
+            "M015"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        },
+        {
+          "id": "Q20",
+          "category": "unanswerable",
+          "question": "Which university did Alex graduate from?",
+          "expected_status": "insufficient_evidence",
+          "predicted_status": "insufficient_evidence",
+          "status_correct": true,
+          "relevant_evidence_ids": [],
+          "retrieved_ids": [
+            "M031"
+          ],
+          "cited_ids": [],
+          "leaked_ids": [],
+          "confidence": 0.0
+        }
+      ]
+    }
+  }
+}
